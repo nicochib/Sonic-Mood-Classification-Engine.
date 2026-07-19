@@ -1,0 +1,313 @@
+Index(['Unnamed: 0.1', 'Unnamed: 0', 'track_id', 'artists', 'album_name',
+       'track_name', 'popularity', 'duration_ms', 'explicit', 'danceability',
+       'energy', 'key', 'loudness', 'mode', 'speechiness', 'acousticness',
+       'instrumentalness', 'liveness', 'valence', 'tempo', 'time_signature',
+       'track_genre'],
+      dtype='str') - dataset collumns print(df.columns)
+      (114000, 22) - df.shape , the amount of songs
+      Unnamed: 0.1        0
+Unnamed: 0          0
+track_id            0
+artists             1
+album_name          1
+track_name          1
+popularity          0
+duration_ms         0
+explicit            0
+danceability        0
+energy              0
+key                 0
+loudness            0
+mode                0
+speechiness         0
+acousticness        0
+instrumentalness    0
+liveness            0
+valence             0
+tempo               0
+time_signature      0
+track_genre         0
+dtype: int64 - (df.isnull().sum()) - missing/empty spaces in data sets
+
+Findings
+- track_genre consists of 
+acoustic       1000
+afrobeat       1000
+alt-rock       1000
+alternative    1000
+ambient        1000
+               ... 
+techno         1000
+trance         1000
+trip-hop       1000
+turkish        1000
+world-music    1000
+total 114 genres
+
+Sonic Mood Classification Engine
+Project Findings, Research Notes & Development Plan
+Project Overview
+The Sonic Mood Classification Engine is a machine learning project exploring whether musical audio characteristics can be used to predict emotional listening profiles.
+
+The project was inspired by the development of Solace, a mood-based music recommendation application. During the development of Solace, I explored the limitations of traditional genre-based classification and found that musical emotion is often more complex than simple labels such as “happy” or “sad”.
+
+A song can have high danceability and energy while still creating different emotional experiences depending on genre, culture, context and listener interpretation.
+
+The aim of this project is to explore whether machine learning can identify patterns in audio features and automate the creation of mood profiles.
+
+Initial Findings
+Dataset Exploration
+The selected dataset contains Spotify track metadata and audio features including:
+
+Danceability
+Energy
+Tempo
+Happiness/Valence
+Acousticness
+Instrumentalness
+Loudness
+Speechiness
+Liveness
+Duration
+The dataset does not include pre-existing mood labels. This means a mood classification system must first be developed by analysing audio characteristics and creating meaningful categories.
+
+The dataset contains approximately 114 genres, providing a wider range of musical styles than initially expected.
+
+Examples of included genres include:
+
+Acoustic
+Afrobeat
+Alternative
+Ambient
+Techno
+Trance
+Trip-hop
+Turkish
+World music
+This variety creates an opportunity to explore how different genres represent emotional characteristics through different sonic patterns.
+
+Research Insights
+Limitations of Audio Features
+A key finding from previous research during Solace development was that individual audio features do not always directly represent emotion.
+
+For example:
+
+High danceability does not always mean a song is happy.
+High energy does not always mean a song is positive.
+A song can be energetic while still feeling emotional or melancholic.
+A specific example is amapiano, where tracks can share similar danceability characteristics while creating completely different listening experiences. The genre can include music that feels:
+
+Euphoric
+Emotional
+Calm
+Nostalgic
+Energetic
+This demonstrates that mood classification requires multiple features rather than relying on a single metric.
+
+Mood Profile Approach
+Instead of using simple categories such as “happy” and “sad”, the project will use broader emotional profiles inspired by Solace.
+
+Initial mood profiles:
+
+Euphoric Happy
+Characteristics:
+
+Higher tempo
+Higher energy
+Higher happiness/valence
+Represents:
+
+Uplifting
+Celebratory
+Excited listening experiences
+Melancholic Chill
+Characteristics:
+
+Lower to medium energy
+Lower happiness/valence
+Moderate tempo
+Represents:
+
+Reflective
+Emotional
+Late-night listening experiences
+Warm Chill
+Characteristics:
+
+Lower energy
+Positive happiness/valence
+Lower tempo
+Represents:
+
+Comfortable
+Relaxed
+Positive moods
+Heavy Sad
+Characteristics:
+
+Lower happiness/valence
+Lower to medium tempo
+Emotional intensity
+Represents:
+
+Melancholic
+Dramatic
+Emotional listening experiences
+Machine Learning Plan
+Phase 1: Data Exploration
+Objectives:
+
+Understand dataset structure
+Analyse feature distributions
+Identify missing values
+Explore genre representation
+Tools:
+
+Python
+pandas
+matplotlib
+Phase 2: Feature Engineering
+Objectives:
+
+Create mood labels from audio features
+Select important features for classification
+Remove unnecessary metadata
+Potential features:
+
+Energy
+Danceability
+Happiness/Valence
+Tempo
+Acousticness
+Instrumentalness
+Loudness
+Phase 3: Model Development
+Models to explore:
+
+Logistic Regression
+Purpose:
+
+Create a simple baseline model to determine whether audio features can predict mood categories.
+
+Random Forest Classifier
+Purpose:
+
+Test whether a more complex model improves classification performance and identify important features.
+
+Phase 4: Model Evaluation
+Evaluation methods:
+
+Accuracy
+Precision
+Recall
+F1 Score
+Confusion Matrix
+The goal is not only to measure performance but also understand which moods are easier or harder for the model to classify.
+
+Future Improvements
+Potential future improvements:
+
+Create genre-aware mood profiles
+Compare mood classification between different genres
+Use additional labelled datasets
+Integrate predictions into Solace
+Build a recommendation layer using model predictions
+Explore user feedback-based mood refinement
+Final Goal
+The final goal of this project is to create a machine learning system that can analyse musical characteristics and generate meaningful emotional profiles.
+
+Rather than treating music emotion as a fixed category, the project explores how combinations of sonic features can represent different listening experiences.
+
+This project combines:
+
+Data analysis
+Machine learning
+Feature engineering
+Music information retrieval
+User-focused recommendation design
+
++
+danceability - valence 0.477341
+             - energy  0.477341
+             - speechiness 0.108626
+             - loudness 0.259077
+
+-            - tempo -0.050450
+             - acousticness -0.171533
+             - instrumentalness -0.185606
+
++
+valence - danceability 0.477341
+        - energy 0.258934
+        - tempo 0.078273
+        - speechiness 0.036635
+        - loudness 0.279848
+
+-     - acousticness -0.107070	
+      - instrumentalness -0.324312
+
+
++
+energy - danceability 0.134325
+       - valence 0.258934
+       - tempo 0.247851
+       - speechiness 0.142509	
+       - loudness 0.761690
+
+-      - acousticness -0.733906	
+       - instrumentalness -0.181879
+
++
+tempo  - valence 0.078273
+       - energy 0.247851
+       - speechiness 0.017273
+       - loudness 0.212446
+
+-      - acousticness -0.208224
+       - danceability -0.050450	
+       - instrumentalness -0.050330
+
++
+speechiness - danceability 0.108626	
+            - valence 0.036635	
+            - energy 0.142509
+            - tempo 0.017273
+            - loudness 0.060826
+
+-      - acousticness -0.002186		
+       - instrumentalness -0.089616
+
++
+acousticness - instrumentalness 0.104027
+
+-           - danceability -0.171533	
+            - valence -0.107070	
+            - energy -0.733906
+            - tempo -0.208224
+            - speechiness -0.002186	
+            - loudness -0.589803
+
+
++
+loudness - danceability 0.259077
+         - valence 0.279848
+         - energy	0.761690
+         - tempo 0.212446
+         - speechiness 0.060826
+
+-      - acousticness -0.589803		
+       - instrumentalness -0.433477
+
++
+instrumentalness - acousticness 0.104027
+
+-        - danceability -0.185606
+         - valence -0.324312
+         - energy	-0.181879
+         - tempo -0.050330
+         - speechiness -0.089616
+         - loudness -0.433477
+
+
+	
+
